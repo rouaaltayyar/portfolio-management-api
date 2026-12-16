@@ -3,10 +3,24 @@
 A pure JSON API (Laravel 13 + Sanctum, no Blade) that powers a personal portfolio website **and** its owner-only dashboard.
 Every section of the page, from the hero down to the contact form, is editable through the API.
 
-The repo also contains a React frontend in [`frontend/`](frontend) that consumes the API:
+The repo also contains a React + TypeScript frontend in [`frontend/`](frontend) that consumes the API:
 
-- **`/`**: the public portfolio page (hero, about, services, skills, projects, resume, testimonials, contact form).
-- **`/admin`**: the owner's dashboard. Every section has a form; rich-text fields use a toolbar editor (Quill) with bold, italic, colors, lists, alignment and links, so no coding knowledge is needed.
+- **`/`**: the public portfolio page (hero, about, services, projects, skills, resume, testimonials, contact form).
+- **`/admin`**: the owner's dashboard: an overview with visit and click analytics, a messages inbox, and a form for every section. Rich-text fields use a toolbar editor (Quill) with bold, italic, colors, lists, alignment and links, so no coding knowledge is needed.
+
+Both sides support **Arabic and English** (full RTL layout) and **light and dark** themes.
+
+> The version submitted for the backend graduation task is tagged [`v1.0-graduation`](../../tree/v1.0-graduation).
+
+## Highlights
+
+| Area | What it does |
+|---|---|
+| Security | Owner-only dashboard (Sanctum tokens, no registration), rate-limited login and contact form, HTML sanitized server-side with HTMLPurifier, `http(s)`-only links, no SVG uploads |
+| Analytics | Daily visit counter and per-project click counter, shown as a 30-day chart in the dashboard |
+| API docs | Postman collection in `docs/`, plus auto-generated OpenAPI docs at `/docs/api` (Scramble) |
+| Frontend | TypeScript, design tokens shared by both themes, Arabic/English with RTL, accessible modals (`<dialog>`), toasts, skeleton loading, scroll reveal that respects reduced motion, dashboard code-split from the public page |
+| Tests | Feature tests for auth, CRUD with uploads, HTML sanitizing, ordering, contact inbox and analytics |
 
 ## Portfolio sections
 
@@ -65,8 +79,10 @@ Full docs with examples are in the Postman collection: [`docs/Portfolio-API.post
 | GET | `/api/portfolio` | public: the whole page in one call |
 | GET | `/api/projects/{id}` | public |
 | POST | `/api/contact` | public |
+| POST | `/api/views`, `/api/projects/{id}/click` | public (analytics) |
 | POST | `/api/login` | public |
 | GET, POST | `/api/admin/me`, `/api/admin/logout` | owner |
+| GET | `/api/admin/stats` | owner |
 | PUT | `/api/admin/account` | owner |
 | GET, PUT/POST | `/api/admin/profile` | owner |
 | CRUD | `/api/admin/{social-links,services,skills,projects,experiences,educations,testimonials}` | owner |
@@ -84,6 +100,7 @@ cp .env.example .env          # then set OWNER_EMAIL / OWNER_PASSWORD
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
+php artisan db:seed --class=DemoSeeder   # optional: sample content (replaces existing content)
 php artisan serve
 ```
 

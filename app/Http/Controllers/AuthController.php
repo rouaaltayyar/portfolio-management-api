@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 /** There is no registration: the only account is the portfolio owner (created by the seeder). */
 class AuthController extends Controller
 {
+    /** @unauthenticated */
     public function login(Request $request)
     {
         $credentials = $request->validate([

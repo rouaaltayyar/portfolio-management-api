@@ -2,7 +2,7 @@
     "info": {
         "name": "Portfolio Management API",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-        "description": "API for a personal portfolio site and its dashboard (no Blade, JSON only).\n\n**Public** endpoints are what visitors see. **Dashboard** endpoints (`/admin/*`) need the owner's Bearer token from **Login**. There is no registration: the owner account is created by `php artisan db:seed`.\n\n**Rich text**: fields like `about`, `headline`, `description`, `content` accept HTML from a WYSIWYG editor (bold, italic, underline, colors, lists, line breaks, links, headings). The server keeps that formatting and strips scripts, event handlers and `javascript:` links.\n\n**Files**: requests with uploads must be form-data; for updates use `POST` + `_method=PUT`. Responses include `{field}_url` (e.g. `image_url`) with the public URL.\n\n**Errors**: 401 not logged in, 404 not found, 422 validation (`errors` object per field), 429 too many requests."
+        "description": "API for a personal portfolio site and its dashboard (no Blade, JSON only).\n\n**Public** endpoints are what visitors see. **Dashboard** endpoints (`/admin/*`) need the owner's Bearer token from **Login**. There is no registration: the owner account is created by `php artisan db:seed`.\n\n**Rich text**: fields like `about`, `headline`, `description`, `content` accept HTML from a WYSIWYG editor (bold, italic, underline, colors, lists, line breaks, links, headings). The server keeps that formatting and strips scripts, event handlers and `javascript:` links.\n\n**Files**: requests with uploads must be form-data; for updates use `POST` + `_method=PUT`. Responses include `{field}_url` (e.g. `image_url`) with the public URL.\n\n**Interactive docs**: the API also serves auto-generated OpenAPI docs at `/docs/api` (local environment).\n\n**Errors**: 401 not logged in, 404 not found, 422 validation (`errors` object per field), 429 too many requests."
     },
     "auth": {
         "type": "bearer",
@@ -85,6 +85,58 @@
                             "type": "noauth"
                         },
                         "description": "One project with `url` and `image_url`."
+                    }
+                },
+                {
+                    "name": "Track page view",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/views",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "views"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "description": "Counts one visit for today (the frontend calls it once per browser session). Rate limited: 30/min."
+                    }
+                },
+                {
+                    "name": "Track project click",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/projects/1/click",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "projects",
+                                "1",
+                                "click"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "description": "Counts a click on a project link. Rate limited: 30/min."
                     }
                 },
                 {
@@ -253,6 +305,29 @@
         {
             "name": "Dashboard",
             "item": [
+                {
+                    "name": "Stats (overview)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/admin/stats",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "admin",
+                                "stats"
+                            ]
+                        },
+                        "description": "Total visits, visits per day for the last 30 days, top 5 projects by clicks, unread messages and item counts per section."
+                    }
+                },
                 {
                     "name": "Profile (hero, about me, contact info)",
                     "item": [

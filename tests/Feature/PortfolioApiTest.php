@@ -101,6 +101,25 @@ class PortfolioApiTest extends TestCase
             ->assertJsonPath('skills.0.name', 'PHP');
     }
 
+    public function test_views_and_project_clicks_feed_dashboard_stats(): void
+    {
+        $project = Project::create(['title' => 'P', 'url' => 'https://p.example.com', 'image' => 'x.png']);
+
+        $this->postJson('/api/views')->assertNoContent();
+        $this->postJson('/api/views')->assertNoContent();
+        $this->postJson("/api/projects/{$project->id}/click")->assertNoContent();
+        $this->getJson('/api/admin/stats')->assertUnauthorized();
+
+        Sanctum::actingAs(User::factory()->create());
+        $stats = $this->getJson('/api/admin/stats')->assertOk();
+
+        $stats->assertJsonPath('views.total', 2)
+            ->assertJsonCount(30, 'views.last_30_days')
+            ->assertJsonPath('views.last_30_days.29', ['date' => today()->toDateString(), 'views' => 2])
+            ->assertJsonPath('top_projects.0.clicks', 1)
+            ->assertJsonPath('counts.projects', 1);
+    }
+
     public function test_contact_form_reaches_owner_inbox(): void
     {
         $this->postJson('/api/contact', ['name' => 'Visitor', 'email' => 'v@example.com', 'body' => 'Hi'])->assertCreated();
