@@ -62,7 +62,7 @@ export function About({ data, index }: { data: Portfolio; index: number }) {
 
   return (
     <Section id="about" index={index} eyebrow="nav.about" title="about.title">
-      <div className="grid gap-12 md:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr]">
         <Reveal>
           <Rich html={p.about} className="text-lg leading-relaxed text-muted md:text-xl" />
         </Reveal>
@@ -97,7 +97,7 @@ export function About({ data, index }: { data: Portfolio; index: number }) {
 export function Services({ items, index }: { items: Service[]; index: number }) {
   return (
     <Section id="services" index={index} eyebrow="nav.services" title="services.title">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((s, i) => (
           <Reveal key={s.id} delay={i * 60}>
             <article className="group h-full rounded-2xl border border-border bg-surface p-8 transition hover:border-border-strong">
@@ -119,7 +119,7 @@ export function Skills({ items, index }: { items: Skill[]; index: number }) {
   const groups = Object.entries(Object.groupBy(items, (s) => s.category || t('skills.other'))) as [string, Skill[]][]
   return (
     <Section id="skills" index={index} eyebrow="nav.skills" title="skills.title">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {groups.map(([group, list], i) => (
           <Reveal key={group} delay={i * 60}>
             <Card className="h-full p-6">
@@ -152,7 +152,7 @@ export function Projects({ items, index }: { items: Project[]; index: number }) 
   const open = (p: Project) => track(`/projects/${p.id}/click`)
   return (
     <Section id="projects" index={index} eyebrow="nav.projects" title="projects.title">
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {items.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 80}>
             <article className="group h-full overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-border-strong">
@@ -214,7 +214,7 @@ export function Resume({ experiences, educations, index }: { experiences: Experi
   const { t } = useI18n()
   return (
     <Section id="resume" index={index} eyebrow="nav.resume" title="resume.title">
-      <div className="grid gap-16 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
         {experiences.length > 0 && (
           <Reveal>
             <Timeline items={experiences} icon={Briefcase} label={t('resume.experience')} title={(i) => i.position} place={(i) => i.company} />
@@ -288,7 +288,7 @@ export function Contact({ data, index }: { data: Portfolio; index: number }) {
 
   return (
     <Section id="contact" index={index} eyebrow="nav.contact" title="contact.title">
-      <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <p className="mb-8 text-lg leading-relaxed text-muted">{t('contact.subtitle')}</p>
           <div className="space-y-3 text-sm">
@@ -313,7 +313,7 @@ export function Contact({ data, index }: { data: Portfolio; index: number }) {
         <Reveal delay={100}>
           <Card className="p-6 md:p-8">
             <form onSubmit={submit} className="space-y-4" noValidate>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-medium">{t('contact.name')}</span>
                   <Input value={form.name} onChange={set('name')} invalid={!!errors.name} required autoComplete="name" />

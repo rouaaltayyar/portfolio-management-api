@@ -175,7 +175,7 @@ export default function Portfolio() {
           <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
           <div className="absolute start-1/2 top-0 -z-10 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px] rtl:translate-x-1/2" aria-hidden="true" />
 
-          <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-24 pt-36 md:grid-cols-[1fr_auto] md:pb-32 md:pt-44">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 pb-24 pt-36 md:grid-cols-[1fr_auto] md:pb-32 md:pt-44">
             <div>
               <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-bg/60 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur">
                 <span className="relative flex size-2">
