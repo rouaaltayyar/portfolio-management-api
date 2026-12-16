@@ -73,12 +73,12 @@ class PortfolioApiTest extends TestCase
     {
         Sanctum::actingAs(User::factory()->create());
 
-        $html = '<p style="color:#ff0000"><strong>Bold</strong> <em>italic</em><br>line</p>'
+        $html = '<p style="color:#ff0000"><strong style="color:#00ff00">Bold</strong> <em>italic</em><br>line</p>'
             .'<script>alert(1)</script><a href="javascript:alert(1)" onclick="x()">bad</a><img src=x onerror=alert(1)>';
 
         $about = $this->putJson('/api/admin/profile', ['about' => $html])->assertOk()->json('about');
 
-        $this->assertStringContainsString('<strong>Bold</strong>', $about);
+        $this->assertStringContainsString('<strong style="color:#00ff00;">Bold</strong>', $about);
         $this->assertStringContainsString('<em>italic</em>', $about);
         $this->assertStringContainsString('color:#ff0000', $about);
         $this->assertStringContainsString('<br />', $about);

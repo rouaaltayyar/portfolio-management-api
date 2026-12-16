@@ -31,7 +31,7 @@ class SafeHtml implements CastsAttributes
         }
 
         $config = HTMLPurifier_Config::createDefault();
-        $config->set('HTML.Allowed', 'p[style],br,b,strong,i,em,u,s,strike,sub,sup,span[style],h1[style],h2[style],h3[style],h4[style],ul,ol,li,blockquote,code,pre,a[href|title|target]');
+        $config->set('HTML.Allowed', 'p[style],br,b[style],strong[style],i[style],em[style],u[style],s[style],strike[style],sub,sup,span[style],h1[style],h2[style],h3[style],h4[style],ul,ol,li[style],blockquote[style],code,pre,a[href|title|target|style]');
         $config->set('CSS.AllowedProperties', 'color,background-color,font-weight,font-style,text-decoration,text-align,font-size');
         $config->set('URI.AllowedSchemes', ['http' => true, 'https' => true, 'mailto' => true, 'tel' => true]);
         $config->set('Attr.AllowedFrameTargets', ['_blank']);

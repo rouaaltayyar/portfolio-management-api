@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Rendered rich text coming from the dashboard editor (already sanitized by the API). */
+.rich p { margin: 0.4em 0; }
+.rich ul { list-style: disc; padding-inline-start: 1.5em; }
+.rich ol { list-style: decimal; padding-inline-start: 1.5em; }
+.rich a { color: #818cf8; text-decoration: underline; }
+.rich h1 { font-size: 2em; font-weight: 700; }
+.rich h2 { font-size: 1.5em; font-weight: 700; }
+.rich h3 { font-size: 1.25em; font-weight: 600; }
+.rich blockquote { border-inline-start: 3px solid #6366f1; padding-inline-start: 1em; opacity: .85; }
+.rich pre, .rich code { background: #0f172a; border-radius: .25rem; padding: .1em .3em; }
+
+.ql-editor { min-height: 140px; }

@@ -3,6 +3,11 @@
 A pure JSON API (Laravel 13 + Sanctum, no Blade) that powers a personal portfolio website **and** its owner-only dashboard.
 Every section of the page, from the hero down to the contact form, is editable through the API.
 
+The repo also contains a React frontend in [`frontend/`](frontend) that consumes the API:
+
+- **`/`**: the public portfolio page (hero, about, services, skills, projects, resume, testimonials, contact form).
+- **`/admin`**: the owner's dashboard. Every section has a form; rich-text fields use a toolbar editor (Quill) with bold, italic, colors, lists, alignment and links, so no coding knowledge is needed.
+
 ## Portfolio sections
 
 | Section | Table | Notes |
@@ -87,3 +92,17 @@ Run the tests:
 ```bash
 php artisan test
 ```
+
+### Frontend
+
+Requirements: Node 20+. With the API running on `http://localhost:8000`:
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 for the site and http://localhost:5173/admin for the dashboard (log in with the owner account).
+In development, Vite forwards `/api` and `/storage` to Laravel. For production, set `VITE_API_URL` to the API's full URL and run `npm run build`; the `dist/` folder is a static site. It needs a host that sends every path to `index.html`, so routes like `/admin/projects` keep working on refresh.
